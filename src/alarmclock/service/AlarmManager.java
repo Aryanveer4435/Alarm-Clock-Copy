@@ -1,6 +1,6 @@
-package com.alarmclock.service;
+package alarmclock.service;
 
-import com.alarmclock.model.Alarm;
+import alarmclock.model.Alarm;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -11,9 +11,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Manages the collection of alarms, active ringing state, snoozing, and countdowns.
- */
 public class AlarmManager {
 
     private final List<Alarm> alarms = new ArrayList<>();
@@ -44,12 +41,6 @@ public class AlarmManager {
     public List<Alarm> getAlarms() {
         return Collections.unmodifiableList(new ArrayList<>(alarms));
     }
-
-    /**
-     * Evaluates all alarms against the current timestamp and queues any newly triggered alarms.
-     *
-     * @return list of alarms that newly triggered during this tick
-     */
     public List<Alarm> evaluateAlarms(LocalDateTime now) {
         List<Alarm> newlyTriggered = new ArrayList<>();
         for (Alarm alarm : alarms) {
@@ -70,30 +61,18 @@ public class AlarmManager {
     public Optional<Alarm> getActiveRingingAlarm() {
         return ringingQueue.isEmpty() ? Optional.empty() : Optional.of(ringingQueue.get(0));
     }
-
-    /**
-     * Dismisses the currently active ringing alarm (or all queued ringing alarms).
-     */
     public void dismissActiveAlarm() {
         if (!ringingQueue.isEmpty()) {
             Alarm dismissed = ringingQueue.remove(0);
             dismissed.clearSnooze();
         }
     }
-
-    /**
-     * Snoozes the currently active ringing alarm for the given number of minutes.
-     */
     public void snoozeActiveAlarm(LocalDateTime now, int minutes) {
         if (!ringingQueue.isEmpty()) {
             Alarm snoozed = ringingQueue.remove(0);
             snoozed.snooze(now, minutes);
         }
     }
-
-    /**
-     * Returns a human-readable summary of when the next alarm will ring.
-     */
     public String getNextAlarmSummary(LocalDateTime now) {
         LocalDateTime earliest = null;
         Alarm earliestAlarm = null;
