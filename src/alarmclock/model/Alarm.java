@@ -1,4 +1,4 @@
-package com.alarmclock.model;
+package alarmclock.model;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -7,9 +7,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Represents a configurable alarm with optional daily repeat and snooze support.
- */
+
 public class Alarm {
 
     private static final DateTimeFormatter TIME_24H = DateTimeFormatter.ofPattern("HH:mm");
@@ -78,12 +76,6 @@ public class Alarm {
     public boolean isSnoozed() {
         return snoozeUntil != null;
     }
-
-    /**
-     * Checks whether this alarm should trigger at the given timestamp.
-     * Ensures an alarm triggers at most once per minute for its scheduled time,
-     * and handles snooze expiration independently.
-     */
     public boolean shouldTrigger(LocalDateTime now) {
         LocalDateTime currentMinute = now.truncatedTo(ChronoUnit.MINUTES);
 
@@ -108,10 +100,6 @@ public class Alarm {
 
         return false;
     }
-
-    /**
-     * Schedules a snooze trigger after the specified number of minutes.
-     */
     public void snooze(LocalDateTime now, int minutes) {
         if (minutes <= 0) {
             throw new IllegalArgumentException("Snooze duration must be positive");
@@ -122,10 +110,6 @@ public class Alarm {
     public void clearSnooze() {
         this.snoozeUntil = null;
     }
-
-    /**
-     * Computes the next date-time this alarm will fire, or null if inactive and not snoozed.
-     */
     public LocalDateTime getNextTriggerTime(LocalDateTime now) {
         if (snoozeUntil != null) {
             return snoozeUntil;
