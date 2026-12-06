@@ -1,4 +1,4 @@
-package com.alarmclock.sound;
+package alarmclock.sound;
 
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioSystem;
@@ -7,10 +7,6 @@ import javax.sound.sampled.SourceDataLine;
 import java.awt.Toolkit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/**
- * Synthesizes an audible chime/alarm pattern using javax.sound.sampled
- * with no external audio file dependencies.
- */
 public class AlarmSoundPlayer {
 
     private static final float SAMPLE_RATE = 44100f;
@@ -19,9 +15,6 @@ public class AlarmSoundPlayer {
     private final AtomicBoolean playing = new AtomicBoolean(false);
     private Thread playbackThread;
 
-    /**
-     * Starts playing a repeating alarm chime in a background daemon thread.
-     */
     public synchronized void startRinging() {
         if (playing.get()) {
             return;
@@ -32,9 +25,6 @@ public class AlarmSoundPlayer {
         playbackThread.start();
     }
 
-    /**
-     * Stops the active alarm sound immediately.
-     */
     public synchronized void stopRinging() {
         playing.set(false);
         if (playbackThread != null) {
@@ -43,9 +33,6 @@ public class AlarmSoundPlayer {
         }
     }
 
-    /**
-     * Plays a brief single chime to test the audio output.
-     */
     public void playTestChime() {
         Thread testThread = new Thread(() -> {
             AudioFormat format = new AudioFormat(SAMPLE_RATE, 16, 1, true, false);
@@ -122,7 +109,6 @@ public class AlarmSoundPlayer {
             }
 
             double angle = TWO_PI * frequencyHz * i / SAMPLE_RATE;
-            // Blend fundamental with soft second harmonic for a warmer chime
             double wave = 0.8 * Math.sin(angle) + 0.2 * Math.sin(2.0 * angle);
             short sample = (short) (wave * envelope * volume * Short.MAX_VALUE);
 
